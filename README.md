@@ -95,6 +95,8 @@ Then open http://localhost:8000
 
 ## Publishing (GitHub Pages)
 
-1. Put these files in a repo called `Yan-Myoe-Naing.github.io`.
-2. On GitHub, go to **Settings → Pages**, then set **Source** to *Deploy from a branch*, choose `main`, and pick `/ (root)`.
-3. The site goes live at **https://yan-myoe-naing.github.io** about a minute later. Every push updates it.
+This copy is published from the **SINING-NEO** account as a project site. The original lives at **https://yan-myoe-naing.github.io**.
+
+1. Keep the files at the root of the repo.
+2. On GitHub, go to **Settings → Pages**, set **Source** to *Deploy from a branch*, choose `main`, and pick `/ (root)`.
+3. A project site is served at `https://<user>.github.io/<repo>/`. Relative links in this project work there. Every push to `main` updates it.
