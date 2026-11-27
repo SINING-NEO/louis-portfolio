@@ -10,8 +10,6 @@ const esc = (text) => String(text ?? "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[c]));
 
-const shortYear = (year) => year ? `'${String(year).slice(-2)}` : "";
-
 function projectHref(project, user) {
   if (project.page) return { href: project.page, external: false };
   if (project.link_label === "View case study" && project.link) return { href: project.link, external: false };
@@ -23,37 +21,15 @@ function projectHref(project, user) {
 let projects = [];
 let active = "";
 
-function renderGrid() {
-  const shown = active
-    ? projects.filter((p) => (p.categories || []).includes(active) || (p.tags || []).includes(active))
-    : projects;
-  const count = $("#workCount");
-  if (count) {
-    count.textContent = shown.length === projects.length
-      ? `${projects.length} projects`
-      : `${shown.length} of ${projects.length}`;
-  }
-  const grid = $("#grid");
-  grid.innerHTML = shown.length
-    ? shown.map((p) => {
-        const link = projectHref(p, p._user);
-        const external = link.external ? ' target="_blank" rel="noopener"' : "";
-        return `<article class="card" id="project-${esc(p.slug || "")}">
-          <a href="${esc(link.href)}"${external}>
-            <span class="card__meta"><span class="card__title">${esc(p.title)}</span><span class="card__year">${esc(shortYear(p.year))}</span></span>
-            <span class="card__frame"><img src="${esc(p._image)}" alt="${esc(p.title)}" /></span>
-          </a>
-        </article>`;
-      }).join("")
-    : `<p class="empty">No projects in this category yet.</p>`;
-}
-
-function renderFilters(categories) {
-  const tags = ["All", ...(categories || [])];
-  const box = $("#filters");
-  box.innerHTML = tags.map((tag, i) =>
-    `<button type="button" data-tag="${esc(i ? tag : "")}" class="${i ? "" : "is-on"}" aria-pressed="${i ? "false" : "true"}">${esc(tag)}</button>`
-  ).join("");
+function renderFind(categories) {
+  const tags = ["All", ...categories];
+  const box = $("#find");
+  box.innerHTML = tags.map((tag, index) => `
+    <button type="button" data-tag="${esc(index ? tag : "")}" class="${index ? "" : "is-on"}" aria-pressed="${index ? "false" : "true"}">
+      <b>${index + 1}</b>
+      <span aria-hidden="true"></span>
+      <em>${esc(tag)}.</em>
+    </button>`).join("");
   box.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
@@ -63,31 +39,55 @@ function renderFilters(categories) {
       item.classList.toggle("is-on", on);
       item.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    renderGrid();
+    renderWork();
+    document.getElementById("work")?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 }
 
-function setupNav() {
-  const nav = $("#nav");
-  const hero = $(".hero");
-  const links = [...nav.querySelectorAll("a")];
-  const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
-  const onScroll = () => {
-    nav.classList.toggle("is-top", window.scrollY > hero.offsetHeight - 70);
-    const mark = window.scrollY + window.innerHeight * 0.35;
-    let current = 0;
-    sections.forEach((section, index) => { if (section && section.offsetTop <= mark) current = index; });
-    links.forEach((link, index) => link.classList.toggle("is-on", index === current));
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+function renderWork() {
+  const shown = active
+    ? projects.filter((project) => (project.categories || []).includes(active) || (project.tags || []).includes(active))
+    : projects;
+  const count = $("#workCount");
+  if (count) count.textContent = shown.length === projects.length ? `${projects.length} projects` : `${shown.length} of ${projects.length}`;
+  const list = $("#workList");
+  list.innerHTML = shown.length
+    ? shown.map((project, index) => {
+        const link = projectHref(project, project._user);
+        const external = link.external ? ' target="_blank" rel="noopener"' : "";
+        const meta = [project.year, (project.categories || [])[0]].filter(Boolean).join(" · ");
+        return `<li id="project-${esc(project.slug || "")}">
+          <a href="${esc(link.href)}"${external}>
+            <span class="index__num">${String(index + 1).padStart(2, "0")}</span>
+            <span class="index__title">${esc(project.title)}</span>
+            <span class="index__meta">${esc(meta)}</span>
+            <img src="${esc(project._image)}" alt="" />
+          </a>
+        </li>`;
+      }).join("")
+    : `<li class="empty">No projects in this category yet.</li>`;
+}
+
+function revealHash() {
+  const id = decodeURIComponent(location.hash.replace(/^#/, ""));
+  if (!id) return;
+  const target = document.getElementById(id)
+    || document.getElementById(id.replace(/^work-/, "project-"));
+  if (target) target.scrollIntoView({ block: "start" });
+}
+
+function stampDate() {
+  const label = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }).replace(/ /g, " ");
+  const pretty = label.replace(/^(\d{2}) (\w{3}) (\d{4})$/, "$1 $2, $3");
+  const cover = $("#coverDate");
+  if (cover) cover.textContent = pretty;
+  document.querySelectorAll(".today").forEach((node) => { node.textContent = pretty; });
+  const year = $("#year");
+  if (year) year.textContent = String(new Date().getFullYear());
 }
 
 async function init() {
-  const year = $("#year");
-  if (year) year.textContent = new Date().getFullYear();
-  setupNav();
-
+  stampDate();
   let config = { profile: { github_user: "Yan-Myoe-Naing" }, settings: {}, projects: [] };
   try {
     const response = await fetch("projects.json", { cache: "no-cache" });
@@ -95,7 +95,6 @@ async function init() {
   } catch (err) {
     console.warn("Could not load projects.json", err);
   }
-
   const user = config.profile?.github_user || "Yan-Myoe-Naing";
   projects = (config.projects || []).map((project, index) => ({
     ...project,
@@ -105,8 +104,10 @@ async function init() {
   const categories = (config.settings?.filter_categories || []).filter((category) =>
     projects.some((project) => (project.categories || []).includes(category))
   );
-  renderFilters(categories);
-  renderGrid();
+  renderFind(categories);
+  renderWork();
+  revealHash();
+  window.addEventListener("hashchange", revealHash);
 }
 
 init();
