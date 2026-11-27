@@ -3,186 +3,122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Yan Myoe Naing — AI & Analytics Portfolio</title>
-  <meta name="description" content="Portfolio of Yan Myoe Naing (Louis), an Applied AI and Analytics student at Singapore Polytechnic. Machine learning, data engineering and visualisation." />
-  <link rel="preload" href="fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=10" />
-  <link rel="stylesheet" href="demos/demos.css?v=18" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%237db6ec%22/%3E%3C/svg%3E" />
+  <title>Yan Myoe Naing — Portfolio</title>
+  <meta name="description" content="Yan Myoe Naing (Louis), an Applied AI and Analytics student at Singapore Polytechnic. Machine learning, data engineering and visualisation." />
+  <link rel="preload" href="images/hero.jpg" as="image" />
+  <link rel="stylesheet" href="editorial.css?v=2" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23151515'/%3E%3C/svg%3E" />
 </head>
 <body>
-  <a class="skip" href="#projects">Skip to projects</a>
-  <nav class="topnav" aria-label="Sections">
-    <a href="#top">Index</a>
-    <a href="#projects">Projects</a>
-    <a href="#all-work">All work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <a class="skip" href="#about">Skip to about</a>
 
-  <!-- SVG filter that makes text look liquid / blobby -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="goo">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
-      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
-      <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-    </filter>
-  </svg>
-
-  <!-- Left rail: tick marks that act as section navigation -->
-  <nav class="rail" aria-label="Sections">
-    <a href="#top" class="rail__tick is-active" data-label="Index" aria-label="Index" aria-current="true"></a>
-    <a href="#projects" class="rail__tick" data-label="Projects" aria-label="Projects"></a>
-    <a href="#all-work" class="rail__tick" data-label="All work" aria-label="All work"></a>
-    <a href="#about" class="rail__tick" data-label="About" aria-label="About"></a>
-    <a href="#contact" class="rail__tick" data-label="Contact" aria-label="Contact"></a>
-    <span class="rail__square"></span>
-  </nav>
-
-  <!-- ============ HERO ============ -->
   <header class="hero" id="top">
-    <canvas class="hero__dots" id="heroDots" aria-hidden="true"></canvas>
+    <img class="hero__face" src="images/hero.jpg" alt="" />
+    <div class="hero__shade" aria-hidden="true"></div>
 
-    <div class="hero__corner" aria-hidden="true"><span></span><span></span></div>
+    <p class="hero__lead">I am Louis, an Applied AI &amp; Analytics student. I turn messy data into models, insights and tools people can use.</p>
 
-    <div class="hero__text">
-      <h1 class="hero__name" data-field="name">YAN MYOE NAING</h1>
-      <p class="hero__aka mono">aka <span data-field="nickname">Louis</span> · <span data-field="location">Singapore</span></p>
-      <p class="hero__role" data-field="role">Aspiring data analyst</p>
-      <p class="hero__subtitle" data-field="subtitle">Diploma in Applied AI &amp; Analytics, Singapore Polytechnic</p>
-      <p class="hero__tagline" data-field="tagline">Turning messy data into models, insights and tools people can actually use.</p>
-      <p class="hero__focus mono">Machine learning · Data engineering · Visualisation</p>
-      <ul class="hero__stats" aria-label="At a glance">
-        <li><strong id="heroCount">—</strong><span>projects</span></li>
-        <li><strong>Top 10%</strong><span>Director’s Honour Roll</span></li>
-        <li><strong>2025–28</strong><span>DAAA at SP</span></li>
-      </ul>
-      <div class="hero__actions">
-        <a class="btn" href="#projects">See the work</a>
-        <a class="btn btn--ghost" href="#contact">Say hi</a>
-      </div>
-      <p class="hero__links mono" id="heroLinks"></p>
-      <canvas class="hero__lens" id="heroLens" aria-hidden="true"></canvas>
+    <h1 class="hero__name">
+      <span>YAN</span>
+      <span>NAING</span>
+    </h1>
+
+    <div class="lens" aria-hidden="true">
+      <img src="images/eye-a.jpg" alt="" />
+      <img src="images/eye-b.jpg" alt="" />
+      <img src="images/eye-c.jpg" alt="" />
+      <a class="lens__label" href="#services">Services</a>
     </div>
 
-    <p class="hero__note mono" aria-hidden="true">fig. 01 — every square is a data point</p>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#services" class="nav__mid">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <p class="pin pin--l">1°21′08″ N</p>
+    <p class="pin pin--r">103°51′07″ E</p>
   </header>
 
-  <!-- Marquee strip -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>Machine Learning ✦ Deep Learning ✦ Data Engineering ✦ Visualisation ✦ Forecasting ✦ Computer Vision ✦ Python ✦ SQL ✦ Automation ✦&nbsp;</span>
-      <span>Machine Learning ✦ Deep Learning ✦ Data Engineering ✦ Visualisation ✦ Forecasting ✦ Computer Vision ✦ Python ✦ SQL ✦ Automation ✦&nbsp;</span>
-    </div>
-  </div>
-
   <main>
-    <!-- ============ FEATURED PROJECTS ============ -->
-    <section class="projects" id="projects">
-      <div class="projects__title-wrap">
-        <div class="droplets" id="droplets" aria-hidden="true"></div>
-        <h2 class="blob-title" aria-label="Projects">projects</h2>
-      </div>
-      <p class="projects__lede">Coursework, hackathons and GitHub repos. Cards marked Try it open a small demo in the browser.</p>
+    <section class="about" id="about">
+      <p class="kicker">+ About me</p>
+      <p>I'm Louis, studying the Diploma in Applied AI &amp; Analytics at the School of Computing, Singapore Polytechnic, 2025–2028. Machine learning is the part I keep coming back to: how a model learns a pattern, and how to say what that pattern means.</p>
+      <p>That work was recognised on the Director’s Honour Roll, the top 10% of the cohort. Before poly I tutored computer science, ICT and physics in Yangon. The habit that stayed was explaining one hard idea at a time.</p>
+    </section>
 
-      <div class="projects__head">
-        <p class="mono projects__count"><span id="projectCount">0</span> projects · coursework, hackathons and GitHub</p>
-        <div class="projects__tools">
-          <p class="mono carousel-status" id="carouselStatus" aria-live="polite"></p>
-          <div class="carousel-btns">
-            <button class="round-btn" id="prevBtn" type="button" aria-label="Scroll left" disabled>←</button>
-            <button class="round-btn" id="nextBtn" type="button" aria-label="Scroll right">→</button>
-          </div>
-        </div>
+    <section class="work" id="work">
+      <div class="work__head">
+        <p class="kicker">+ Select works</p>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
       </div>
+      <p class="work__count mono" id="workCount" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+    </section>
 
-      <div class="carousel" id="featured" tabindex="0" aria-label="Featured projects">
-        <!-- cards are added by app.js -->
+    <section class="services" id="services">
+      <p class="kicker">+ Services</p>
+      <img src="images/aside.jpg" alt="" />
+      <div>
+        <p class="statement">I build models that predict, pipelines that stay trustworthy, and small tools people can actually use.</p>
+        <p class="statement statement--dim">Hackathons too — Q AI with Team Quadrant at OCBC Ignite, CLARITY with Team Aspire at the InsurTech finals, and TestLens at the Autodesk AI + ML Hackathon.</p>
       </div>
     </section>
 
-    <!-- ============ ALL WORK ============ -->
-    <section class="all-work" id="all-work">
-      <div class="section-label">
-        <span class="page-num">02</span>
-        <h2>All work</h2>
-      </div>
-
-      <div class="work-tools">
-        <label class="search">
-          <span class="sr-only">Search projects</span>
-          <input id="workSearch" type="search" placeholder="Search by name, tool or topic" autocomplete="off" />
-        </label>
-        <p class="mono work-meta" id="workMeta" aria-live="polite"></p>
-      </div>
-
-      <div class="filters" id="filters" role="group" aria-label="Filter projects by category">
-        <!-- filter chips are added by app.js -->
-      </div>
-
-      <ol class="work-list" id="workList">
-        <!-- rows are added by app.js -->
+    <section class="process" id="process">
+      <p class="kicker">+ How I work</p>
+      <ol>
+        <li>
+          <span>01</span>
+          <strong>The question</strong>
+          <span>Start with the question, not the model.</span>
+        </li>
+        <li>
+          <span>02</span>
+          <strong>The data</strong>
+          <span>Clean it first. Bad rows are quarantined, not quietly deleted.</span>
+        </li>
+        <li>
+          <span>03</span>
+          <strong>A baseline</strong>
+          <span>A simple model before anything clever.</span>
+        </li>
+        <li>
+          <span>04</span>
+          <strong>The experiment</strong>
+          <span>Try, measure, and write down what failed.</span>
+        </li>
+        <li>
+          <span>05</span>
+          <strong>The explanation</strong>
+          <span>Say what it means in plain language, so someone else can use it.</span>
+        </li>
       </ol>
     </section>
 
-    <!-- ============ ABOUT (zine style) ============ -->
-    <section class="about" id="about">
-      <svg class="arcs" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,0 C300,400 300,400 0,800" />
-        <path d="M14,0 C314,400 314,400 14,800" />
-        <path d="M600,0 C300,400 300,400 600,800" />
-        <path d="M614,0 C314,400 314,400 614,800" />
-        <path d="M600,0 C900,400 900,400 600,800" />
-        <path d="M614,0 C914,400 914,400 614,800" />
-        <path d="M1200,0 C900,400 900,400 1200,800" />
-        <path d="M1186,0 C886,400 886,400 1186,800" />
-      </svg>
-
-      <div class="zine">
-        <article class="zine__page">
-          <span class="page-num">03</span>
-          <h3 class="mono">About me</h3>
-          <p>I'm <strong data-field="nickname">Louis</strong>, a Diploma in Applied AI &amp; Analytics student at the School of Computing, Singapore Polytechnic (2025–2028). I like turning messy data into models, dashboards and tools people can use. Machine learning is the part I keep coming back to: how a model learns a pattern, and how to say what that pattern means.</p>
-          <p>That work was recognised on the Director’s Honour Roll, awarded to the top 10% of the cohort.</p>
-        </article>
-
-        <article class="zine__page zine__page--flip">
-          <span class="page-num">04</span>
-          <h3 class="mono">How I work</h3>
-          <p>I start with the question, not the model. I clean the data first, try a simple baseline, then experiment and write down what worked and what didn't.</p>
-          <p>Before poly I tutored computer science, ICT and physics in Yangon. The useful habit from that was explaining one hard idea at a time, in plain language.</p>
-        </article>
-
-        <article class="zine__page zine__page--wide">
-          <span class="page-num">05</span>
-          <h3 class="mono">Toolkit</h3>
-          <p class="zine__intro">Python and SQL for the data, the models below for the experiment, and a small web stack when the result needs a screen.</p>
-          <div class="skills" id="skills">
-            <!-- skill groups are added by app.js -->
-          </div>
-        </article>
-
-        <article class="zine__page">
-          <span class="page-num">06</span>
-          <h3 class="mono">Also into</h3>
-          <p>Hackathons in school and outside it: Q AI with Team Quadrant at OCBC Ignite, CLARITY with Team Aspire at the InsurTech category finals, and TestLens at the Autodesk Singapore AI + ML Hackathon 2026.</p>
-          <p>Outside class I shoot with the SP Photography Club, volunteer with SP Rotaract, and like Git-based teamwork and workflow automation.</p>
-        </article>
+    <section class="contact" id="contact">
+      <div>
+        <p class="kicker">+ Let’s work together</p>
+        <p class="contact__links" id="contactLinks">
+          <a href="https://github.com/Yan-Myoe-Naing" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/yan-myoe-naing/" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </div>
+      <div class="contact__side">
+        <img src="images/w10.jpg" alt="" />
+        <p><span>Location</span>Singapore</p>
+        <p><span>School</span>Singapore Polytechnic<br />DAAA · 2025–2028</p>
       </div>
     </section>
   </main>
 
-  <!-- ============ CONTACT ============ -->
-  <footer class="contact" id="contact">
-    <h2 class="blob-title blob-title--blue" aria-label="Say hi">say hi</h2>
-    <p class="contact__lead">I like problems where the data is messy and the answer has to be clear. Machine learning, data engineering and visualisation are where I want to keep building.</p>
-    <div class="contact__links" id="contactLinks">
-      <!-- links are added by app.js -->
-    </div>
-    <p class="mono contact__small">© <span id="year"></span> <span data-field="name">Yan Myoe Naing</span> · Built with plain HTML, CSS &amp; JavaScript</p>
+  <footer class="colophon">
+    <span>© <span id="year"></span> Yan Myoe Naing</span>
+    <span>Photographs via Pexels</span>
   </footer>
 
-  <script src="demos/core.js?v=17"></script>
-  <script src="app.js?v=12"></script>
+  <script src="editorial.js?v=3"></script>
 </body>
 </html>
