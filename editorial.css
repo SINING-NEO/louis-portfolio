@@ -223,8 +223,14 @@ h2 {
 }
 
 /* Reading text stays off the effects: solid type, opaque grounds. */
-.blob-title { filter: none; }
+.blob-title {
+  filter: none;
+  line-height: 1;
+  margin-bottom: 0.28em;
+}
 .blob-title--blue { color: #fff; }
+.projects__lede,
+.contact__lead { position: relative; z-index: 1; }
 .post__glyph { filter: none; }
 .post__title {
   align-self: flex-start;
