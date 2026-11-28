@@ -49,10 +49,24 @@ img, svg { display: block; max-width: 100%; }
 .cover__extra,
 .cover__meta,
 .cover__word { position: relative; z-index: 1; }
+.cover__top,
+.cover__extra {
+  align-self: flex-start;
+  max-width: 38rem;
+  background: rgba(255, 255, 255, .94);
+  padding: 14px 16px;
+}
+.cover__extra { margin-top: 12px; }
+.cover .hero__aka,
+.cover .hero__note { color: var(--ink); }
+.cover .hero__note { position: static; margin-top: 10px; }
 .cover .hero__stats,
 .cover .hero__actions { justify-content: flex-start; }
-.cover__extra { margin-top: 22px; }
-.cover .hero__note { left: max(4.5vw, calc(var(--rail) + 8px)); z-index: 1; }
+.cover__meta {
+  background: #fff;
+  padding-top: 16px;
+  padding-bottom: 36px;
+}
 .hello .hero__lens { width: min(100%, 320px); height: 320px; margin: 0; }
 .mark { width: 46px; height: 22px; }
 .cover__date { margin-top: 22px; font-size: .92rem; }
@@ -73,10 +87,10 @@ img, svg { display: block; max-width: 100%; }
 .cover__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cover__word {
   font-weight: 700;
-  font-size: 21.5vw;
-  line-height: .74;
-  letter-spacing: -.07em;
-  transform: translateY(11%);
+  font-size: 18vw;
+  line-height: .82;
+  letter-spacing: -.06em;
+  margin-top: 8px;
   white-space: nowrap;
 }
 
@@ -207,6 +221,35 @@ h2 {
   .sheet { padding: 36px 5vw 64px; }
   .run { margin-bottom: 36px; }
 }
+
+/* Reading text stays off the effects: solid type, opaque grounds. */
+.blob-title { filter: none; }
+.blob-title--blue { color: #fff; }
+.post__glyph { filter: none; }
+.post__title {
+  align-self: flex-start;
+  max-width: 100%;
+  background: #141419;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-shadow: none;
+}
+.post__art--blue .post__title { background: #fff; color: #141419; }
+.post__art.has-peek .post__title { padding-right: 104px; }
+.post__art.has-peek .post__meta,
+.post__art .post__meta {
+  align-self: flex-start;
+  background: rgba(20, 20, 25, .92);
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.post__art--blue .post__meta { background: rgba(255, 255, 255, .96); color: #141419; }
+.zine__page p { color: #16161a; background: #fff; }
+.arcs path { opacity: .28; }
+.contact__small { color: #d5d5de; }
+.work-row__year { color: #3f3f48; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
