@@ -738,7 +738,16 @@ function setupLens() {
 }
 
 // ---------- start ----------
+function stampDate() {
+  const label = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+  const pretty = label.replace(/^(\d{2}) (\w{3}) (\d{4})$/, "$1 $2, $3");
+  const cover = $("#coverDate");
+  if (cover) cover.textContent = pretty;
+  document.querySelectorAll(".today").forEach((node) => { node.textContent = pretty; });
+}
+
 async function init() {
+  stampDate();
   setupHeroDots();
   setupLens();
   setupDroplets();
@@ -764,6 +773,7 @@ async function init() {
   if (search) search.addEventListener("input", (e) => { workQuery = e.target.value; renderWorkList(); });
   renderWorkList();
   requestAnimationFrame(() => updateCarousel());
+  setTimeout(updateCarousel, 120);
   observeReveals();
   if (window.Demos) window.Demos.attach(projects);   // previews + "Try it" demos
   if (/^#(?:project|work)-[\w-]+$/.test(location.hash)) {

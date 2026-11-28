@@ -5,55 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Yan Myoe Naing — Portfolio 2026</title>
   <meta name="description" content="Portfolio of Yan Myoe Naing (Louis), an Applied AI and Analytics student at Singapore Polytechnic." />
-  <link rel="stylesheet" href="editorial.css?v=5" />
+  <link rel="preload" href="fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="demos/demos.css?v=18" />
+  <link rel="stylesheet" href="editorial.css?v=6" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111111'/%3E%3C/svg%3E" />
 </head>
 <body>
-  <a class="skip" href="#hello">Skip to content</a>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#top">Index</a>
+    <a href="#projects">Projects</a>
+    <a href="#all-work">All work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="goo">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+      <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+    </filter>
+  </svg>
+
+  <nav class="rail" aria-label="Sections">
+    <a href="#top" class="rail__tick is-active" data-label="Index" aria-label="Index" aria-current="true"></a>
+    <a href="#projects" class="rail__tick" data-label="Projects" aria-label="Projects"></a>
+    <a href="#all-work" class="rail__tick" data-label="All work" aria-label="All work"></a>
+    <a href="#about" class="rail__tick" data-label="About" aria-label="About"></a>
+    <a href="#contact" class="rail__tick" data-label="Contact" aria-label="Contact"></a>
+    <span class="rail__square"></span>
+  </nav>
 
   <header class="cover" id="top">
+    <canvas class="hero__dots" id="heroDots" aria-hidden="true"></canvas>
     <div class="cover__top">
       <svg class="mark" viewBox="0 0 46 22" aria-hidden="true">
         <ellipse cx="23" cy="11" rx="21" ry="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
         <circle cx="23" cy="11" r="3.2" fill="currentColor"/>
       </svg>
-      <p class="cover__date" id="coverDate">27 Nov, 2026</p>
-      <p class="cover__kicker"><strong>Creative presentation</strong><br />Presented by Yan Myoe Naing</p>
+      <p class="cover__date" id="coverDate">28 Nov, 2026</p>
+      <p class="cover__kicker"><strong>Creative presentation</strong><br />Presented by <span data-field="name">Yan Myoe Naing</span></p>
     </div>
-
+    <div class="cover__extra">
+      <p class="hero__aka mono">aka <span data-field="nickname">Louis</span> · <span data-field="location">Singapore</span></p>
+      <p class="hero__role" data-field="role">Aspiring data analyst</p>
+      <p class="hero__subtitle" data-field="subtitle">Diploma in Applied AI &amp; Analytics, Singapore Polytechnic</p>
+      <ul class="hero__stats" aria-label="At a glance">
+        <li><strong id="heroCount">—</strong><span>projects</span></li>
+        <li><strong>Top 10%</strong><span>Director’s Honour Roll</span></li>
+        <li><strong>2025–28</strong><span>DAAA at SP</span></li>
+      </ul>
+      <div class="hero__actions">
+        <a class="btn" href="#projects">See the work</a>
+        <a class="btn btn--ghost" href="#contact">Say hi</a>
+      </div>
+    </div>
     <div class="cover__meta">
       <p>Applied AI student <span>/</span> Data analyst <span>/</span> Builder</p>
-      <p class="cover__links">
+      <p class="cover__links" id="heroLinks">
         <a href="https://github.com/Yan-Myoe-Naing" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/yan-myoe-naing/" target="_blank" rel="noopener">LinkedIn</a>
-        <span>Singapore</span>
       </p>
     </div>
-
     <h1 class="cover__word">Portfolio</h1>
+    <p class="hero__note mono" aria-hidden="true">fig. 01 — every square is a data point</p>
   </header>
 
   <main>
     <section class="sheet hello" id="hello">
       <div class="run"><span>Portfolio 2026</span><span class="today"></span></div>
       <div class="hello__grid">
-        <svg class="portrait" viewBox="0 0 320 340" role="img" aria-label="Abstract portrait">
-          <rect width="320" height="340" rx="18" fill="#3d1458"/>
-          <path d="M40 70c40-40 150-50 210-10 20 14 36 48 28 86-10 46-8 70 18 96-40 48-90 78-150 78-70 0-120-40-136-96-14-48-8-90 30-154z" fill="#f0b4cf"/>
-          <path d="M78 150c18-28 70-36 108-8 8 6 10 20 2 28-22 22-70 18-96-4-8-6-12-12-14-16z" fill="#3d1458"/>
-          <circle cx="118" cy="168" r="10" fill="#f6d36b"/>
-          <path d="M70 250c30 18 90 28 140 8 8-4 18 6 10 16-28 34-100 48-150 28-16-6-18-28 0-52z" fill="#3d1458"/>
-        </svg>
+        <canvas class="hero__lens" id="heroLens" aria-hidden="true"></canvas>
         <div>
           <h2>Hello!<br />I’m Louis</h2>
           <p class="hello__lead">An Applied AI &amp; Analytics student exploring how messy data becomes a model someone can trust.</p>
           <p>I study at the School of Computing, Singapore Polytechnic, 2025–2028. I start with the question, clean the data, try a simple baseline, then write down what worked. That work was recognised on the Director’s Honour Roll, the top 10% of the cohort.</p>
         </div>
-      </div>
-      <div class="run run--foot">
-        <a href="https://github.com/Yan-Myoe-Naing" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/yan-myoe-naing/" target="_blank" rel="noopener">LinkedIn</a>
-        <span>Singapore</span>
       </div>
     </section>
 
@@ -73,10 +102,30 @@
       </ul>
     </section>
 
-    <section class="sheet" id="tools">
-      <div class="run"><span>Portfolio 2026</span><span class="today"></span></div>
-      <h2>Tools<br />I’m fluent in.</h2>
-      <p class="narrow"><strong>Python, pandas, SQL, TensorFlow, React, FastAPI, MySQL, DuckDB</strong> and Power BI. I use them to clean a dataset, train a baseline, and put the result on a screen.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Machine Learning ✦ Deep Learning ✦ Data Engineering ✦ Visualisation ✦ Forecasting ✦ Computer Vision ✦ Python ✦ SQL ✦ Automation ✦&nbsp;</span>
+        <span>Machine Learning ✦ Deep Learning ✦ Data Engineering ✦ Visualisation ✦ Forecasting ✦ Computer Vision ✦ Python ✦ SQL ✦ Automation ✦&nbsp;</span>
+      </div>
+    </div>
+
+    <section class="projects" id="projects">
+      <div class="projects__title-wrap">
+        <div class="droplets" id="droplets" aria-hidden="true"></div>
+        <h2 class="blob-title" aria-label="Projects">projects</h2>
+      </div>
+      <p class="projects__lede">Coursework, hackathons and GitHub repos. Cards marked Try it open a small demo in the browser.</p>
+      <div class="projects__head">
+        <p class="mono projects__count"><span id="projectCount">0</span> projects · coursework, hackathons and GitHub</p>
+        <div class="projects__tools">
+          <p class="mono carousel-status" id="carouselStatus" aria-live="polite"></p>
+          <div class="carousel-btns">
+            <button class="round-btn" id="prevBtn" type="button" aria-label="Scroll left" disabled>←</button>
+            <button class="round-btn" id="nextBtn" type="button" aria-label="Scroll right">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="carousel" id="featured" tabindex="0" aria-label="Featured projects"></div>
     </section>
 
     <section class="sheet path" id="path">
@@ -94,25 +143,70 @@
       </div>
     </section>
 
-    <section class="sheet" id="inside">
-      <div class="run"><span>Portfolio 2026</span><span class="today"></span></div>
-      <h2>What you will find<br />inside?</h2>
-      <div class="find" id="find" role="group" aria-label="Filter projects"></div>
+    <section class="all-work" id="all-work">
+      <div class="section-label">
+        <span class="page-num">02</span>
+        <h2>All work</h2>
+      </div>
+      <div class="work-tools">
+        <label class="search">
+          <span class="sr-only">Search projects</span>
+          <input id="workSearch" type="search" placeholder="Search by name, tool or topic" autocomplete="off" />
+        </label>
+        <p class="mono work-meta" id="workMeta" aria-live="polite"></p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
+      <ol class="work-list" id="workList"></ol>
     </section>
 
-    <section class="sheet work" id="work">
-      <div class="run"><span>Selected work</span><span id="workCount"></span></div>
-      <ol class="index" id="workList"></ol>
+    <section class="about" id="about">
+      <svg class="arcs" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 C300,400 300,400 0,800" />
+        <path d="M14,0 C314,400 314,400 14,800" />
+        <path d="M600,0 C300,400 300,400 600,800" />
+        <path d="M614,0 C314,400 314,400 614,800" />
+        <path d="M600,0 C900,400 900,400 600,800" />
+        <path d="M614,0 C914,400 914,400 614,800" />
+        <path d="M1200,0 C900,400 900,400 1200,800" />
+        <path d="M1186,0 C886,400 886,400 1186,800" />
+      </svg>
+      <div class="zine">
+        <article class="zine__page">
+          <span class="page-num">03</span>
+          <h3 class="mono">About me</h3>
+          <p>I'm <strong data-field="nickname">Louis</strong>, studying the Diploma in Applied AI &amp; Analytics at the School of Computing, Singapore Polytechnic, 2025–2028. I like building practical things with data: models that predict, dashboards that explain, and small tools that save someone a job.</p>
+          <p>That work was recognised on the Director’s Honour Roll, the top 10% of the cohort.</p>
+        </article>
+        <article class="zine__page zine__page--flip">
+          <span class="page-num">04</span>
+          <h3 class="mono">How I work</h3>
+          <p>I start with the question, not the model. I clean the data first, try a simple baseline, then experiment and write down what worked and what didn't.</p>
+          <p>Before poly I tutored computer science, ICT and physics in Yangon. The useful habit from that was explaining one hard idea at a time, in plain language.</p>
+        </article>
+        <article class="zine__page zine__page--wide">
+          <span class="page-num">05</span>
+          <h3 class="mono">Toolkit</h3>
+          <p class="zine__intro">Python and SQL for the data, the models below for the experiment, and a small web stack when the result needs a screen.</p>
+          <div class="skills" id="skills"></div>
+        </article>
+        <article class="zine__page">
+          <span class="page-num">06</span>
+          <h3 class="mono">Also into</h3>
+          <p>Hackathons in school and outside it: Q AI with Team Quadrant at OCBC Ignite, CLARITY with Team Aspire at the InsurTech category finals, and TestLens at the Autodesk Singapore AI + ML Hackathon 2026.</p>
+          <p>Outside class I shoot with the SP Photography Club, volunteer with SP Rotaract, and like Git-based teamwork and workflow automation.</p>
+        </article>
+      </div>
     </section>
   </main>
 
-  <footer class="end">
-    <p>Let’s work together</p>
-    <a href="https://github.com/Yan-Myoe-Naing" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://www.linkedin.com/in/yan-myoe-naing/" target="_blank" rel="noopener">LinkedIn</a>
-    <p class="end__small">© <span id="year"></span> Yan Myoe Naing · Singapore</p>
+  <footer class="contact" id="contact">
+    <h2 class="blob-title blob-title--blue" aria-label="Say hi">say hi</h2>
+    <p class="contact__lead">I like problems where the data is messy and the answer has to be clear. Machine learning, data engineering and visualisation are where I want to keep building.</p>
+    <div class="contact__links" id="contactLinks"></div>
+    <p class="mono contact__small">© <span id="year"></span> <span data-field="name">Yan Myoe Naing</span> · Singapore</p>
   </footer>
 
-  <script src="editorial.js?v=7"></script>
+  <script src="demos/core.js?v=17"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

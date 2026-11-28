@@ -23,20 +23,37 @@ a { color: inherit; }
 img, svg { display: block; max-width: 100%; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .skip {
-  position: absolute; left: 12px; top: 12px; z-index: 5;
+  position: absolute; left: 12px; top: 12px; z-index: 80;
   background: var(--ink); color: #fff; padding: 8px 12px; text-decoration: none;
   transform: translateY(-160%);
 }
 .skip:focus { transform: none; }
 
 .cover {
+  position: relative;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  padding: 32px 4.5vw 0;
+  padding: 32px 4.5vw 0 max(4.5vw, calc(var(--rail) + 24px));
   overflow: hidden;
 }
+.cover .hero__dots {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.cover__top,
+.cover__extra,
+.cover__meta,
+.cover__word { position: relative; z-index: 1; }
+.cover .hero__stats,
+.cover .hero__actions { justify-content: flex-start; }
+.cover__extra { margin-top: 22px; }
+.cover .hero__note { left: max(4.5vw, calc(var(--rail) + 8px)); z-index: 1; }
+.hello .hero__lens { width: min(100%, 320px); height: 320px; margin: 0; }
 .mark { width: 46px; height: 22px; }
 .cover__date { margin-top: 22px; font-size: .92rem; }
 .cover__kicker { margin-top: 8px; font-size: 1.05rem; max-width: 16rem; }
@@ -63,7 +80,7 @@ img, svg { display: block; max-width: 100%; }
   white-space: nowrap;
 }
 
-.sheet { padding: 54px 6vw 88px; }
+.sheet { padding: 54px 6vw 88px  max(6vw, calc(var(--rail) + 28px)); }
 .run {
   display: flex;
   justify-content: space-between;
