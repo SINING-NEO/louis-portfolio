@@ -147,7 +147,7 @@ h2 {
 .index { list-style: none; }
 .index a {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) auto 84px;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
   gap: 16px 20px;
   align-items: center;
   padding: 18px 0;
@@ -163,12 +163,6 @@ h2 {
   transition: transform .25s ease;
 }
 .index__meta { color: var(--muted); font-size: .85rem; text-align: right; }
-.index img {
-  width: 84px;
-  height: 64px;
-  object-fit: cover;
-  filter: grayscale(1) contrast(1.05);
-}
 .empty { padding: 28px 0; color: var(--muted); }
 
 .end { padding: 40px 6vw 48px; }
@@ -191,9 +185,8 @@ h2 {
   .hello__grid, .path__grid { display: grid; grid-template-columns: 1fr; }
   .words { grid-template-columns: 1fr 1fr; margin-top: 48px; }
   .words li, .words li:nth-child(n) { grid-column: auto; text-align: left; }
-  .index a { grid-template-columns: 32px 1fr 64px; }
+  .index a { grid-template-columns: 32px 1fr; }
   .index__meta { display: none; }
-  .index img { width: 64px; height: 48px; }
   .sheet { padding: 36px 5vw 64px; }
   .run { margin-bottom: 36px; }
 }

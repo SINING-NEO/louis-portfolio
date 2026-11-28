@@ -1,10 +1,3 @@
-const IMAGES = [
-  "images/w01.jpg", "images/w02.jpg", "images/w03.jpg", "images/w04.jpg",
-  "images/w05.jpg", "images/w06.jpg", "images/w07.jpg", "images/w08.jpg",
-  "images/w09.jpg", "images/w10.jpg", "images/w11.jpg", "images/w12.jpg",
-  "images/w13.jpg", "images/w14.jpg", "images/w15.jpg"
-];
-
 const $ = (sel) => document.querySelector(sel);
 const esc = (text) => String(text ?? "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -61,7 +54,6 @@ function renderWork() {
             <span class="index__num">${String(index + 1).padStart(2, "0")}</span>
             <span class="index__title">${esc(project.title)}</span>
             <span class="index__meta">${esc(meta)}</span>
-            <img src="${esc(project._image)}" alt="" />
           </a>
         </li>`;
       }).join("")
@@ -96,10 +88,9 @@ async function init() {
     console.warn("Could not load projects.json", err);
   }
   const user = config.profile?.github_user || "Yan-Myoe-Naing";
-  projects = (config.projects || []).map((project, index) => ({
+  projects = (config.projects || []).map((project) => ({
     ...project,
-    _user: user,
-    _image: IMAGES[index % IMAGES.length]
+    _user: user
   }));
   const categories = (config.settings?.filter_categories || []).filter((category) =>
     projects.some((project) => (project.categories || []).includes(category))
